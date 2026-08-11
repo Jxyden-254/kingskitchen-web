@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Kitchen King's 254</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="no-track">
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen" class="dash-login">
+  <div class="form-card" style="width:100%;max-width:380px;">
+    <div class="center mt-0" style="margin-bottom:24px;">
+      <img src="assets/logo.jpg" alt="Kitchen King's 254" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-soft);margin:0 auto 14px;">
+      <h2 style="font-size:18px;">Staff Login</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:6px;">Service provider access only</p>
+    </div>
+    <form id="login-form">
+      <div class="field">
+        <label for="dash-password">Password</label>
+        <input id="dash-password" type="password" required placeholder="Enter dashboard password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-solid btn-block">Log In</button>
+      <div class="form-error" id="login-error">Incorrect password. Please try again.</div>
+    </form>
+    <p class="muted center mt-2" style="font-size:12px;"><a href="index.html">&larr; Back to website</a></p>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD SHELL ============ -->
+<div id="dash-shell" class="dash-shell" style="display:none;">
+  <aside class="dash-side">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="Kitchen King's 254">
+      <span class="brand-text" style="font-size:12px;">Kitchen <span class="accent">King's</span><small>Dashboard</small></span>
+    </a>
+    <nav class="dash-nav">
+      <a href="#overview" data-tab="overview" class="active">&#128202; Overview</a>
+      <a href="#bookings" data-tab="bookings">&#128197; Bookings</a>
+      <a href="#inquiries" data-tab="inquiries">&#128172; Inquiries</a>
+      <a href="#gallery" data-tab="gallery">&#128247; Gallery</a>
+      <a href="#" id="logout-btn">&#10006; Log Out</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="dash-tab">
+      <div class="flex-between">
+        <h1 style="font-size:22px;">Overview</h1>
+        <span id="backend-badge" class="muted" style="font-size:11px;"></span>
+      </div>
+      <p class="muted mt-1">A live snapshot of your website's activity.</p>
+
+      <div class="grid grid-3 mt-2">
+        <div class="stat-card">
+          <div class="num" id="stat-visitors">0</div>
+          <div class="label">Total Visitors</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-bookings">0</div>
+          <div class="label">Total Bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-inquiries">0</div>
+          <div class="label">Inquiries Received</div>
+        </div>
+      </div>
+
+      <h3 class="mt-3" style="font-size:15px;letter-spacing:1.5px;">Recent Bookings</h3>
+      <div class="table-wrap mt-1">
+        <table>
+          <thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="overview-bookings"></tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-3" style="font-size:15px;letter-spacing:1.5px;">Recent Inquiries</h3>
+      <div class="table-wrap mt-1">
+        <table>
+          <thead><tr><th>Name</th><th>Looking For</th><th>Budget</th><th>Status</th></tr></thead>
+          <tbody id="overview-inquiries"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section id="tab-bookings" class="dash-tab" style="display:none;">
+      <h1 style="font-size:22px;">Bookings</h1>
+      <p class="muted mt-1">Every booking submitted through the website, in detail.</p>
+      <div class="table-wrap mt-2">
+        <table>
+          <thead><tr>
+            <th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th>
+            <th>Guests</th><th>Location</th><th>Notes</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody id="bookings-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INQUIRIES -->
+    <section id="tab-inquiries" class="dash-tab" style="display:none;">
+      <h1 style="font-size:22px;">Inquiries</h1>
+      <p class="muted mt-1">Clients asking about pricing for events and catering.</p>
+      <div class="table-wrap mt-2">
+        <table>
+          <thead><tr>
+            <th>Name</th><th>Phone</th><th>Looking For</th><th>Event Date</th>
+            <th>Guests</th><th>Budget</th><th>Message</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody id="inquiries-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="tab-gallery" class="dash-tab" style="display:none;">
+      <h1 style="font-size:22px;">Gallery</h1>
+      <p class="muted mt-1">Photos added here appear on the public Gallery page and homepage instantly.</p>
+
+      <div class="form-card mt-2" style="margin:0;max-width:520px;">
+        <div class="field">
+          <label for="photo-input">Add a Photo</label>
+          <input id="photo-input" type="file" accept="image/*">
+        </div>
+        <div class="field">
+          <label for="photo-caption">Caption (optional)</label>
+          <input id="photo-caption" type="text" placeholder="e.g. Wedding bar setup, Karen">
+        </div>
+        <button id="photo-upload-btn" class="btn btn-solid btn-block">Upload Photo</button>
+        <div class="form-note" id="photo-status"></div>
+      </div>
+
+      <div id="gallery-manage" class="gallery-grid mt-3"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
